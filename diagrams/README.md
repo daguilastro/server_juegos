@@ -1,7 +1,7 @@
 # Plataforma de juegos · Diagramas locales
 
-- [Servidor y servicios](https://github.com/daguilastro/server_juegos/tree/server_local) · [Reglas de salas](https://github.com/daguilastro/server_juegos/blob/server_local/REGLAS_NEGOCIO.md)
-- [Cliente del juego de palabras](https://github.com/daguilastro/server_juegos/tree/juego_de_palabras) · [Reglas de juego](https://github.com/daguilastro/server_juegos/blob/juego_de_palabras/REGLAS_NEGOCIO.md)
+- [Servidor y servicios](../README.md) · [Reglas de la plataforma](../REGLAS_NEGOCIO.md)
+- [Juego de palabras](https://github.com/daguilastro/server_juegos/tree/juego_de_palabras) · [Reglas de salas y partidas](https://github.com/daguilastro/server_juegos/blob/juego_de_palabras/REGLAS_NEGOCIO.md#salas)
 
 ## Componentes y conectores · Despliegue local
 
@@ -9,7 +9,7 @@ Las dos vistas representan el mismo despliegue sin Internet: los procesos se eje
 
 Cada rama contiene su propio modelo y sus exportaciones en `diagrams/`. El [README de esta rama](../README.md) incluye la vista correspondiente.
 
-**Por confirmar:** los números de puerto son ejemplos, y HTTP/WS y los frameworks indicados son la propuesta local. La consulta de sesión marcada con asterisco dependerá del contrato de identidad. No se ha fijado el mecanismo de descubrimiento inicial en LAN, la ubicación del reconocimiento de fotos ni un motor de almacenamiento.
+**Por confirmar:** los números de puerto son ejemplos, y HTTP/WS y los frameworks indicados son la propuesta local. La consulta de sesión marcada con asterisco dependerá del contrato de identidad. No se ha fijado el mecanismo de descubrimiento inicial en LAN ni el motor de almacenamiento de las cuentas.
 
 ## Regenerar las vistas
 
