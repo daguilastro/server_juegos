@@ -1,6 +1,6 @@
 # Juego de palabras en español
 
-`boggle` es el nombre de trabajo del proyecto de cliente. El objetivo es que un grupo pueda compartir un tablero de **5 × 5** en computador, Android, iOS o un televisor, combinando participantes que usan sus dispositivos con otros que prefieren escribir a mano.
+Esta rama reúne el cliente y el servicio del juego de palabras. El objetivo es que un grupo pueda compartir un tablero de **5 × 5** en computador, Android, iOS o un televisor, combinando participantes que usan sus dispositivos con otros que prefieren escribir a mano.
 
 **Estado:** reglas consolidadas y arquitectura por definir. Aún no hay una aplicación ejecutable.
 
@@ -14,8 +14,9 @@
 
 ## Documentación y responsabilidades
 
-- [Reglas del juego](REGLAS_NEGOCIO.md): referencia común para el cliente y el backend. Incluye las decisiones sobre participación, léxico, entregas, puntuación e historial.
-- [Servidor de juegos](https://github.com/daguilastro/server_juegos/tree/server_local): aloja el backend del juego y coordina las [cuentas, salas y conexiones](https://github.com/daguilastro/server_juegos/blob/server_local/REGLAS_NEGOCIO.md).
+- [Salas](REGLAS_NEGOCIO.md#salas): el servicio del juego gestiona la creación, el acceso, los permisos, la reconexión y el cierre de sus salas.
+- [Reglas del juego](REGLAS_NEGOCIO.md): referencia común para el cliente y el backend sobre participación, léxico, entregas, puntuación e historial.
+- [Plataforma](https://github.com/daguilastro/server_juegos/tree/server_local): proporciona cuentas, autenticación, descubrimiento de servicios y un catálogo opcional.
 - [Componentes y conectores de una partida local](#partida-local) · [Regenerar los diagramas](diagrams/README.md).
 
 El cliente presenta el estado permitido, recoge las acciones y ofrece vistas de jugador y TV. Un [cliente delegado por partida](REGLAS_NEGOCIO.md#procesamiento-delegado-y-versiones) valida las palabras. El servidor decide qué entregas cuentan, calcula los resultados y sirve las definiciones bajo demanda. La revisión de una foto corrige la transcripción; un reporte lingüístico se dirige al administrador del diccionario.

@@ -1,7 +1,7 @@
 # Plataforma de juegos · Diagramas locales
 
-- [Servidor y servicios](https://github.com/daguilastro/server_juegos/tree/server_local) · [Reglas de salas](https://github.com/daguilastro/server_juegos/blob/server_local/REGLAS_NEGOCIO.md)
-- [Cliente del juego de palabras](https://github.com/daguilastro/server_juegos/tree/juego_de_palabras) · [Reglas de juego](https://github.com/daguilastro/server_juegos/blob/juego_de_palabras/REGLAS_NEGOCIO.md)
+- [Plataforma y servicios comunes](https://github.com/daguilastro/server_juegos/tree/server_local)
+- [Juego de palabras](../README.md) · [Reglas de salas y partidas](../REGLAS_NEGOCIO.md#salas)
 
 ## Componentes y conectores · Despliegue local
 
