@@ -1,0 +1,36 @@
+{
+  "title": "Juego de palabras · Componentes y conectores",
+  "view": "02  /  LAN · Partida",
+  "canvas": [1440, 1270],
+  "groups": [
+    {"name": "Dispositivo del jugador", "detail": "Una instancia por cliente", "box": [40, 96, 960, 434]},
+    {"name": "Servidor local", "detail": "Proceso del juego", "box": [40, 650, 1360, 524]}
+  ],
+  "nodes": {
+    "client": {"name": "Cliente del jugador", "type": "web o aplicación individual", "detail": "Entrada, fotografía y revisión", "box": [100, 218, 320, 108]},
+    "cache": {"name": "Caché léxica", "type": "almacenamiento persistente", "detail": "Versión de la partida", "cylinder": true, "box": [640, 135, 290, 132]},
+    "engine": {"name": "Motor léxico", "type": "ejecución delegada", "detail": "Un procesador por partida", "box": [640, 380, 290, 100]},
+    "tv": {"name": "Pantalla compartida", "type": "navegador de TV", "detail": "Tablero, tiempo y resultados", "box": [1070, 380, 300, 100]},
+    "game": {"name": "Servicio del juego de palabras  ·  :8100", "type": "coordinador de salas y partidas", "detail": "C++ / Drogon   ·   Selección del procesador, entregas, coincidencias, puntos y resultados", "box": [100, 755, 1240, 110]},
+    "lexicon": {"name": "Diccionario léxico", "type": "archivo versionado", "detail": "Descarga por versión", "cylinder": true, "box": [90, 1005, 250, 132]},
+    "definitions": {"name": "Definiciones", "type": "diccionario semántico", "detail": "Consulta bajo demanda", "cylinder": true, "box": [425, 1005, 250, 132]},
+    "photos": {"name": "Fotografías", "type": "datos temporales", "detail": "Hasta el fin de la ronda", "cylinder": true, "box": [765, 1005, 250, 132]},
+    "history": {"name": "Historial del juego", "type": "datos persistentes", "detail": "Partidas y estadísticas", "cylinder": true, "box": [1100, 1005, 250, 132]}
+  },
+  "connectors": [
+    {"required": "client", "provided": "cache", "label": "Escritura local", "points": [[420,234],[640,234]], "assembly": [608,234], "at": [510,234]},
+    {"required": "engine", "provided": "cache", "label": "Carga en RAM", "points": [[785,380],[785,267]], "assembly": [785,298], "at": [785,341]},
+    {"required": "client", "provided": "engine", "label": "Validación local", "points": [[420,300],[512,300],[512,430],[640,430]], "assembly": [580,430], "at": [512,366]},
+    {"required": "client", "provided": "game", "label": "HTTP · archivos, fotos y consultas", "points": [[173,326],[173,425],[238,425],[238,755]], "assembly": [238,480], "at": [238,587]},
+    {"required": "client", "provided": "game", "label": "WS · partida y validaciones", "points": [[350,326],[350,492],[599,492],[599,755]], "assembly": [350,385], "at": [599,587]},
+    {"required": "tv", "provided": "game", "label": "HTTP + WS · vista de TV", "points": [[1220,480],[1220,755]], "assembly": [1220,700], "at": [1220,587]},
+    {"required": "game", "provided": "lexicon", "label": "Lectura local", "points": [[215,865],[215,1005]], "assembly": [215,901], "at": [215,946]},
+    {"required": "game", "provided": "definitions", "label": "Consulta local", "points": [[550,865],[550,1005]], "assembly": [550,901], "at": [550,946]},
+    {"required": "game", "provided": "photos", "label": "Guardar y borrar", "points": [[890,865],[890,1005]], "assembly": [890,901], "at": [890,946]},
+    {"required": "game", "provided": "history", "label": "Lectura y escritura", "points": [[1225,865],[1225,1005]], "assembly": [1225,901], "at": [1225,946]}
+  ],
+  "notes": [
+    "El servidor elige al cliente conectado de mayor rendimiento. Si se desconecta, delega en el siguiente. El anfitrión se elige por separado.",
+    "Los depósitos representan datos lógicos. La tecnología de almacenamiento y la ubicación del reconocimiento de escritura siguen abiertas."
+  ]
+}

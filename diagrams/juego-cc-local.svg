@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1270" width="1440" height="1270" font-family="DejaVu Sans" stroke-width="1.4">
+<title>Juego de palabras · Componentes y conectores</title>
+<rect x="1" y="1" width="1438" height="1268" fill="#121212" stroke="#f4f4f4" />
+<text x="40" y="53" text-anchor="start" font-size="24" fill="#f4f4f4" font-weight="bold">Juego de palabras · Componentes y conectores</text>
+<text x="1400" y="52" text-anchor="end" font-size="17" fill="#cccccc" >02  /  LAN · Partida</text>
+<rect x="40" y="96" width="960" height="434" fill="#121212" stroke="#f4f4f4" stroke-dasharray="6 5"/>
+<text x="56" y="124" text-anchor="start" font-size="17" fill="#f4f4f4" font-weight="bold">Dispositivo del jugador</text>
+<text x="56" y="147" text-anchor="start" font-size="14" fill="#cccccc" >Una instancia por cliente</text>
+<rect x="40" y="650" width="1360" height="524" fill="#121212" stroke="#f4f4f4" stroke-dasharray="6 5"/>
+<text x="56" y="678" text-anchor="start" font-size="17" fill="#f4f4f4" font-weight="bold">Servidor local</text>
+<text x="56" y="701" text-anchor="start" font-size="14" fill="#cccccc" >Proceso del juego</text>
+<rect x="100" y="218" width="320" height="108" fill="#121212" stroke="#f4f4f4" />
+<text x="260.0" y="253.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Cliente del jugador</text>
+<text x="260.0" y="278.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«web o aplicación individual»</text>
+<text x="260.0" y="302.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >Entrada, fotografía y revisión</text>
+<path d="M640,150 a145.0,15 0 0 1 290,0 v102 a145.0,15 0 0 1 -290,0 Z" stroke="#f4f4f4" fill="#121212"/>
+<ellipse cx="785.0" cy="150" rx="145.0" ry="15" stroke="#f4f4f4" fill="#121212"/>
+<text x="785.0" y="192.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Caché léxica</text>
+<text x="785.0" y="217.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«almacenamiento persistente»</text>
+<text x="785.0" y="241.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >Versión de la partida</text>
+<rect x="640" y="380" width="290" height="100" fill="#121212" stroke="#f4f4f4" />
+<text x="785.0" y="411.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Motor léxico</text>
+<text x="785.0" y="436.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«ejecución delegada»</text>
+<text x="785.0" y="460.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >Un procesador por partida</text>
+<rect x="1070" y="380" width="300" height="100" fill="#121212" stroke="#f4f4f4" />
+<text x="1220.0" y="411.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Pantalla compartida</text>
+<text x="1220.0" y="436.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«navegador de TV»</text>
+<text x="1220.0" y="460.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >Tablero, tiempo y resultados</text>
+<rect x="100" y="755" width="1240" height="110" fill="#121212" stroke="#f4f4f4" />
+<text x="720.0" y="791.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Servicio del juego de palabras  ·  :8100</text>
+<text x="720.0" y="816.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«coordinador de salas y partidas»</text>
+<text x="720.0" y="840.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >C++ / Drogon   ·   Selección del procesador, entregas, coincidencias, puntos y resultados</text>
+<path d="M90,1020 a125.0,15 0 0 1 250,0 v102 a125.0,15 0 0 1 -250,0 Z" stroke="#f4f4f4" fill="#121212"/>
+<ellipse cx="215.0" cy="1020" rx="125.0" ry="15" stroke="#f4f4f4" fill="#121212"/>
+<text x="215.0" y="1062.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Diccionario léxico</text>
+<text x="215.0" y="1087.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«archivo versionado»</text>
+<text x="215.0" y="1111.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >Descarga por versión</text>
+<path d="M425,1020 a125.0,15 0 0 1 250,0 v102 a125.0,15 0 0 1 -250,0 Z" stroke="#f4f4f4" fill="#121212"/>
+<ellipse cx="550.0" cy="1020" rx="125.0" ry="15" stroke="#f4f4f4" fill="#121212"/>
+<text x="550.0" y="1062.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Definiciones</text>
+<text x="550.0" y="1087.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«diccionario semántico»</text>
+<text x="550.0" y="1111.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >Consulta bajo demanda</text>
+<path d="M765,1020 a125.0,15 0 0 1 250,0 v102 a125.0,15 0 0 1 -250,0 Z" stroke="#f4f4f4" fill="#121212"/>
+<ellipse cx="890.0" cy="1020" rx="125.0" ry="15" stroke="#f4f4f4" fill="#121212"/>
+<text x="890.0" y="1062.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Fotografías</text>
+<text x="890.0" y="1087.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«datos temporales»</text>
+<text x="890.0" y="1111.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >Hasta el fin de la ronda</text>
+<path d="M1100,1020 a125.0,15 0 0 1 250,0 v102 a125.0,15 0 0 1 -250,0 Z" stroke="#f4f4f4" fill="#121212"/>
+<ellipse cx="1225.0" cy="1020" rx="125.0" ry="15" stroke="#f4f4f4" fill="#121212"/>
+<text x="1225.0" y="1062.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Historial del juego</text>
+<text x="1225.0" y="1087.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«datos persistentes»</text>
+<text x="1225.0" y="1111.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >Partidas y estadísticas</text>
+<polyline points="420,234 640,234" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="420,234 640,234" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="785,380 785,267" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="785,380 785,267" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="420,300 512,300 512,430 640,430" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="420,300 512,300 512,430 640,430" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="173,326 173,425 238,425 238,755" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="173,326 173,425 238,425 238,755" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="350,326 350,492 599,492 599,755" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="350,326 350,492 599,492 599,755" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="1220,480 1220,755" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="1220,480 1220,755" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="215,865 215,1005" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="215,865 215,1005" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="550,865 550,1005" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="550,865 550,1005" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="890,865 890,1005" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="890,865 890,1005" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="1225,865 1225,1005" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="1225,865 1225,1005" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<rect x="415" y="229" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="635" y="229" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(608 234) rotate(0)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="780" y="375" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="780" y="262" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(785 298) rotate(-90)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="415" y="295" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="635" y="425" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(580 430) rotate(0)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="168" y="321" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="233" y="750" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(238 480) rotate(90)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="345" y="321" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="594" y="750" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(350 385) rotate(90)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="1215" y="475" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="1215" y="750" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(1220 700) rotate(90)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="210" y="860" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="210" y="1000" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(215 901) rotate(90)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="545" y="860" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="545" y="1000" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(550 901) rotate(90)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="885" y="860" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="885" y="1000" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(890 901) rotate(90)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="1220" y="860" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="1220" y="1000" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(1225 901) rotate(90)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="441.5625" y="222" width="136.875" height="24" fill="#121212" stroke="none" /><text x="510" y="239" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«Escritura local»</text>
+<rect x="716.5234375" y="329" width="136.953125" height="24" fill="#121212" stroke="none" /><text x="785" y="346" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«Carga en RAM»</text>
+<rect x="438.5546875" y="354" width="146.890625" height="24" fill="#121212" stroke="none" /><text x="512" y="371" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«Validación local»</text>
+<rect x="96.4296875" y="575" width="283.140625" height="24" fill="#121212" stroke="none" /><text x="238" y="592" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«HTTP · archivos, fotos y consultas»</text>
+<rect x="481.7734375" y="575" width="234.453125" height="24" fill="#121212" stroke="none" /><text x="599" y="592" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«WS · partida y validaciones»</text>
+<rect x="1113.234375" y="575" width="213.53125" height="24" fill="#121212" stroke="none" /><text x="1220" y="592" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«HTTP + WS · vista de TV»</text>
+<rect x="151.5859375" y="934" width="126.828125" height="24" fill="#121212" stroke="none" /><text x="215" y="951" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«Lectura local»</text>
+<rect x="482.03125" y="934" width="135.9375" height="24" fill="#121212" stroke="none" /><text x="550" y="951" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«Consulta local»</text>
+<rect x="811.65625" y="934" width="156.6875" height="24" fill="#121212" stroke="none" /><text x="890" y="951" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«Guardar y borrar»</text>
+<rect x="1139.0546875" y="934" width="171.890625" height="24" fill="#121212" stroke="none" /><text x="1225" y="951" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«Lectura y escritura»</text>
+<text x="40" y="1219" text-anchor="start" font-size="15" fill="#d5d5d5" >El servidor elige al cliente conectado de mayor rendimiento. Si se desconecta, delega en el siguiente. El anfitrión se elige por separado.</text>
+<text x="40" y="1245" text-anchor="start" font-size="15" fill="#d5d5d5" >Los depósitos representan datos lógicos. La tecnología de almacenamiento y la ubicación del reconocimiento de escritura siguen abiertas.</text>
+</svg>
