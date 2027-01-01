@@ -1,17 +1,18 @@
 import {CanvasTexture, Mesh, MeshBasicMaterial, NearestFilter, OrthographicCamera,
   PlaneGeometry, Scene, SRGBColorSpace, WebGLRenderer} from 'three'
-import {brush, logo, player} from './art.js'
+import {brush, logo} from './art.js'
+import {playerSheet,renderPlayer,sprite} from './players.js'
 
 logo(document.querySelector('#logo').getContext('2d'))
 const surface=document.createElement('canvas')
 document.querySelector('#scene').append(surface)
 const gl=surface.getContext('webgl2',{alpha:false,antialias:false})
 const renderer=gl && new WebGLRenderer({canvas:surface,context:gl})
-const fallback=!gl && surface.getContext('2d')
+const fallback=gl ? null : surface.getContext('2d')
 const scene=new Scene()
 const camera=new OrthographicCamera(-1,1,1,-1,.1,10)
 camera.position.z=5
-const layers=[0,1,2].map(z=>{
+function layer(z) {
   const canvas=document.createElement('canvas')
   const map=new CanvasTexture(canvas)
   map.magFilter=map.minFilter=NearestFilter
@@ -21,11 +22,18 @@ const layers=[0,1,2].map(z=>{
   plane.position.z=z
   scene.add(plane)
   return {canvas,ctx:canvas.getContext('2d'),plane,map}
+}
+const layers=[0,1,2].map(layer)
+const players=[true,false].map(pink=>{
+  const portrait=layer(3)
+  portrait.canvas.width=sprite.width
+  portrait.canvas.height=sprite.height
+  portrait.render=renderPlayer(portrait.canvas,pink)
+  return portrait
 })
 let w,h,stars,offset=0
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const floor=()=>h-24
-const pair=()=>Math.min(78,Math.round(w*.16))
 
 function landscape() {
   let seed=189
@@ -33,11 +41,11 @@ function landscape() {
   const sky=layers[0].ctx
   const {box,oval,light}=brush(sky)
   const gradient=sky.createLinearGradient(0,0,0,h)
-  for(const [pos,color] of [[0,'#090a26'],[.33,'#181947'],[.56,'#393372'],[.76,'#a7609e'],[.87,'#ff9b92'],[1,'#754694']])
+  for(const [pos,color] of [[0,'#10082f'],[.33,'#241454'],[.56,'#5430ac'],[.74,'#da54b5'],[.87,'#ff93cb'],[1,'#7644c9']])
     gradient.addColorStop(pos,color)
   box(gradient,0,0,w,h)
   stars=Array.from({length:Math.round(w*h/600)},()=>[random(w),random(h*.7),random(100)])
-  for(const [x,y,k] of stars) box(['#716cb0','#b19ade','#fff3cd','#6f7cc6'][k%4],x,y)
+  for(const [x,y,k] of stars) box(['#967aff','#fc8edf','#fff3cd','#70e6ff'][k%4],x,y)
   const mx=Math.round(.14*w),my=Math.round((w<320?.12:.26)*h)
   light('#ffca8466',mx,my,44)
   for(let y=-12;y<=12;y++) {
@@ -59,7 +67,7 @@ function landscape() {
     for(let x=-5;x<w+6;) {
       const width=6+random(12)+depth*3
       const y=h-24-Math.floor(h*(.15-depth*.048))-random(h*.15)
-      const color=['#654785','#3c3168','#211d4d'][depth]
+      const color=['#7644af','#452986','#241951'][depth]
       city.box(color,x,y,width,h-y)
       city.box(color,x+2,y-3,width-5,4)
       if(random(3)===1) {
@@ -67,7 +75,7 @@ function landscape() {
         city.box('#ff96ba',x+4,y-12)
       }
       for(let a=2;a<width-2;a+=4) for(let b=y+3;b<h;b+=5)
-        if(random(3)===0) city.box(['#ffc68e','#fb89b5','#9b87dd','#7475c2'][random(4)],x+a,b,2,2)
+        if(random(3)===0) city.box(['#ffdf96','#ff67cd','#78e4ff','#8875ec'][random(4)],x+a,b,2,2)
       x+=width+random(3)
     }
   }
@@ -87,32 +95,28 @@ function foreground(t) {
   c.globalAlpha=1
   const base=floor(), ink='#130e2c'
   box(ink,0,base-5,w,31)
-  box('#664675',0,base-3,w,19)
-  box('#b87899',0,base-3,w,2)
-  box('#402851',0,base+14,w,2)
-  for(let i=0;i<w;i+=17) box('#855582',i,base+3+i%9,11)
-  for(const left of [true,false]) {
-    c.save()
-    c.translate(left?pair():w-pair(),base-49)
-    if(!left) c.scale(-1,1)
-    light(left?'#ffa6dc55':'#66bcff55',0,-6,56)
-    player(c,left,t)
-    c.restore()
-  }
+  box('#563680',0,base-3,w,19)
+  box('#ff99d6',0,base-3,w,2)
+  box('#33205f',0,base+14,w,2)
+  for(let i=0;i<w;i+=17) box('#8857b5',i,base+3+i%9,11)
+  light('#ff5aa95c',w*.16,base-49,68)
+  light('#56d5ff55',w*.84,base-49,68)
   c.save()
   c.translate(Math.round(w/2),base)
   // A third player moves a pawn across the board.
-  const fur='#ffe5bb'
+  const fur='#ffe9ce'
   oval(ink,0,-12,17,14)
   poly(ink,-16,-16,-14,-31,-4,-24,4,-24,14,-31,16,-16)
   oval(fur,0,-12,15,12)
   poly(fur,-14,-16,-13,-28,-4,-21,4,-21,13,-28,14,-16)
   for(const x of [-9,9]) {
     box('#ff9b98',x-2,-22,4,2)
-    oval(ink,x,-12,1,2)
-    box('#ef9d91',x-2,-8,4)
+    if(t%5<.18) box(ink,x-1,-11,4)
+    else oval(ink,x,-12,1,2)
+    box('#ff88a8',x-2,-8,4)
   }
   box(ink,-3,-9,3);box(ink,1,-9,3);box(ink,0,-10)
+  star(12,-21,ink,3);star(12,-21,'#ff579b',2)
   box(ink,-28,0,56,13);box('#ffba94',-26,1,52,10)
   for(let y=0;y<3;y++) for(let x=0;x<10;x++)
     if((x+y)%2===0) box('#a65381',x*5-25,y*3+2,5,3)
@@ -131,14 +135,41 @@ function paint(t) {
   layers[2].map.needsUpdate=true
   const x=Math.round(offset*3)
   layers[1].plane.position.x=2*x/w
-  if(renderer) renderer.render(scene,camera)
-  else layers.forEach(({canvas},i)=>fallback.drawImage(canvas,i===1?x:0,0))
+  if(fallback) layers.forEach(({canvas},i)=>fallback.drawImage(canvas,i===1?x:0,0,w,h))
+  players.forEach(({render,map,plane,canvas})=>{
+    render(t)
+    map.needsUpdate=true
+    const {scale,position}=plane
+    fallback?.drawImage(canvas,(1+position.x-scale.x)*w/2,(1-position.y-scale.y)*h/2,scale.x*w,scale.y*h)
+  })
+  renderer?.render(scene,camera)
 }
 function resize() {
   const scale=Math.min(innerWidth/230,Math.max(2,innerHeight/278,innerWidth/500))
-  w=surface.width=Math.round(innerWidth/scale)
-  h=surface.height=Math.round(innerHeight/scale)
-  renderer?.setSize(w,h,false)
+  w=Math.round(innerWidth/scale)
+  h=Math.round(innerHeight/scale)
+  const density=Math.min(devicePixelRatio,2,1920/innerWidth)
+  surface.width=Math.round(innerWidth*density)
+  surface.height=Math.round(innerHeight*density)
+  renderer?.setSize(surface.width,surface.height,false)
+  if(fallback) {
+    fallback.setTransform(surface.width/w,0,0,surface.height/h,0,0)
+    fallback.imageSmoothingEnabled=false
+  }
+  // Match the pixel pitch on both axes and rest the elbows on the table.
+  const {width:sw,height:sh}=surface
+  const compact=w<320
+  const available=Math.min(sw*(compact ? .41 : .32)/sprite.width,sh*.55/sprite.desk)
+  const limit=Math.floor(sw*(compact ? .41 : .34)/sprite.width)
+  const pitch=Math.max(1,Math.min(Math.round(available),limit))
+  const width=sprite.width*pitch, height=sprite.height*pitch
+  const y=Math.round((floor()-3)*sh/h-sprite.desk*pitch)
+  const margin=Math.max(0,Math.round(sw*(compact ? .195 : .17)-width/2))
+  players.forEach(({plane},i)=>{
+    const x=i===0 ? margin : sw-margin-width
+    plane.scale.set(width/sw,height/sh,1)
+    plane.position.set((2*x+width)/sw-1,1-(2*y+height)/sh,3)
+  })
   for(const layer of layers) {
     // WebGL allocates immutable storage for each texture size.
     layer.map.dispose()
@@ -150,6 +181,8 @@ function resize() {
   paint(1)
 }
 resize()
+// Reduced motion has no animation tick to pick up the decoded sheet.
+playerSheet.addEventListener('load',()=>paint(1),{once:true})
 addEventListener('resize',resize)
 addEventListener('pointermove',e=>{offset=e.clientX/innerWidth*2-1})
 let last=0

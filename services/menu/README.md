@@ -16,7 +16,7 @@ El menú no recibe las credenciales ni incluye el token en los enlaces de los ju
 
 ## Interfaz y compilación
 
-Vite empaqueta los módulos de JavaScript, CSS y la fuente VT323 de Fontsource. Three.js compone tres capas de pixel art con proyección ortográfica y texturas sin suavizado: cielo, ciudad y personajes. El dibujo usa Canvas 2D y luces por gradientes. La ciudad se desplaza con el puntero para dar profundidad. Sin WebGL 2, Canvas 2D compone las capas. La opción de movimiento reducido del sistema deja una escena estática.
+Vite empaqueta los módulos de JavaScript, CSS y la fuente VT323 de Fontsource. Three.js compone el cielo, la ciudad, el tablero y las dos jugadoras con proyección ortográfica y texturas sin suavizado. Cada figura se dibuja sobre una cuadrícula de 120 × 144 píxeles, con contornos de un píxel y una escala común para ambos ejes. La fila 128 coincide con el borde de la mesa. La ciudad se desplaza con el puntero para dar profundidad. Sin WebGL 2, Canvas 2D compone las capas. La opción de movimiento reducido del sistema deja una escena estática.
 
 Para reconstruir desde la raíz después de cambiar la interfaz:
 
@@ -35,7 +35,9 @@ Con las dependencias ya instaladas basta el segundo comando. `dist/` es generado
 | [web/main.js](web/main.js) | Resolución de servicios, llamadas HTTP, formularios, sesión y renderizado de enlaces. |
 | [web/style.css](web/style.css) | Tipografía, paleta, controles y adaptación a pantallas pequeñas. |
 | [web/scene.js](web/scene.js) | Cámara, capas, cielo, ciudad, tablero, animación y ajuste de tamaño. |
-| [web/art.js](web/art.js) | Primitivas de dibujo por píxeles, logotipo y personajes. |
+| [web/art.js](web/art.js) | Primitivas de dibujo por píxeles y logotipo. |
+| [web/players.js](web/players.js) | Compone las capas de cada jugadora y controla el movimiento del pelo, la respiración, los parpadeos y los gestos. |
+| [web/players.png](web/players.png) | Hoja de sprites indexada de 8 × 4 celdas de 120 × 144 píxeles. Las dos primeras filas son de la jugadora rosa y las dos últimas, de la índigo. En cada par, la primera contiene ocho fotogramas del pelo y la segunda, el cuerpo, tres expresiones, tres posiciones de manos con su dispositivo y el destello. |
 | [web/package.json](web/package.json) y [lockfile](web/package-lock.json) | Comando de compilación, dependencias y versiones resueltas. |
 
 ## Comprobación manual
