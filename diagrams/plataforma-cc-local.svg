@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1130" width="1440" height="1130" font-family="DejaVu Sans" stroke-width="1.4">
+<title>Plataforma de juegos · Componentes y conectores</title>
+<rect x="1" y="1" width="1438" height="1128" fill="#121212" stroke="#f4f4f4" />
+<text x="40" y="53" text-anchor="start" font-size="24" fill="#f4f4f4" font-weight="bold">Plataforma de juegos · Componentes y conectores</text>
+<text x="1400" y="52" text-anchor="end" font-size="17" fill="#cccccc" >01  /  LAN · Servicios</text>
+<rect x="40" y="342" width="1360" height="698" fill="#121212" stroke="#f4f4f4" stroke-dasharray="6 5"/>
+<text x="56" y="370" text-anchor="start" font-size="17" fill="#f4f4f4" font-weight="bold">Servidor local</text>
+<text x="56" y="393" text-anchor="start" font-size="14" fill="#cccccc" >Un computador</text>
+<rect x="200" y="110" width="320" height="100" fill="#121212" stroke="#f4f4f4" />
+<text x="360.0" y="141.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Navegador</text>
+<text x="360.0" y="166.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«cliente web»</text>
+<text x="360.0" y="190.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >Catálogo y administración</text>
+<rect x="920" y="110" width="320" height="100" fill="#121212" stroke="#f4f4f4" />
+<text x="1080.0" y="141.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Cliente de juego</text>
+<text x="1080.0" y="166.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«web o aplicación individual»</text>
+<text x="1080.0" y="190.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >Computador / Android / iOS</text>
+<rect x="80" y="470" width="260" height="100" fill="#121212" stroke="#f4f4f4" />
+<text x="210.0" y="501.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Menu</text>
+<text x="210.0" y="526.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«servicio opcional»</text>
+<text x="210.0" y="550.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >C++ / Drogon · :8001</text>
+<rect x="590" y="470" width="260" height="100" fill="#121212" stroke="#f4f4f4" />
+<text x="720.0" y="501.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Identity</text>
+<text x="720.0" y="526.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«cuentas locales y sesiones»</text>
+<text x="720.0" y="550.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >C++ / Drogon · :8002</text>
+<path d="M525,725 a140.0,15 0 0 1 280,0 v102 a140.0,15 0 0 1 -280,0 Z" stroke="#f4f4f4" fill="#121212"/>
+<ellipse cx="665.0" cy="725" rx="140.0" ry="15" stroke="#f4f4f4" fill="#121212"/>
+<text x="665.0" y="767.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Cuentas locales</text>
+<text x="665.0" y="792.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«base de datos»</text>
+<text x="665.0" y="816.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >Almacenamiento persistente</text>
+<rect x="1100" y="470" width="260" height="100" fill="#121212" stroke="#f4f4f4" />
+<text x="1230.0" y="501.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Juego</text>
+<text x="1230.0" y="526.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«servicio independiente»</text>
+<text x="1230.0" y="550.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >Salas y partidas</text>
+<rect x="80" y="900" width="1280" height="100" fill="#121212" stroke="#f4f4f4" />
+<text x="720.0" y="931.0" text-anchor="middle" font-size="18" fill="#f4f4f4" font-weight="bold">Service Registry</text>
+<text x="720.0" y="956.0" text-anchor="middle" font-size="16" fill="#f4f4f4" font-style="italic">«directorio de servicios»</text>
+<text x="720.0" y="980.0" text-anchor="middle" font-size="16" fill="#f4f4f4" >C++ / Drogon · :8000     ·     Registro al iniciar, consulta del catálogo y resolución de direcciones</text>
+<polyline points="360,210 360,276 210,276 210,470" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="360,210 360,276 210,276 210,470" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="970,210 970,250 401,250 401,900" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="970,210 970,250 401,250 401,900" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="1080,210 1080,302 720,302 720,470" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="1080,210 1080,302 720,302 720,470" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="1190,210 1190,276 1230,276 1230,470" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="1190,210 1190,276 1230,276 1230,470" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="340,520 590,520" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="340,520 590,520" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="1100,520 850,520" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="1100,520 850,520" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="665,570 665,710" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="665,570 665,710" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="210,570 210,900" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="210,570 210,900" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="785,570 785,620 965,620 965,900" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="785,570 785,620 965,620 965,900" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<polyline points="1230,570 1230,900" stroke="#121212" stroke-width="9" fill="none"/>
+<polyline points="1230,570 1230,900" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>
+<rect x="355" y="205" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="205" y="465" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(285 276) rotate(180)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="965" y="205" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="396" y="895" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(401 399) rotate(90)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="1075" y="205" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="715" y="465" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(900 302) rotate(180)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="1185" y="205" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="1225" y="465" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(1190 246) rotate(90)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="335" y="515" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="585" y="515" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(366 520) rotate(0)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="1095" y="515" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="845" y="515" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(1060 520) rotate(180)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="660" y="565" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="660" y="705" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(665 607) rotate(90)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="205" y="565" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="205" y="895" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(210 825) rotate(90)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="780" y="565" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="960" y="895" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(965 825) rotate(90)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="1225" y="565" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<rect x="1225" y="895" width="10" height="10" fill="#121212" stroke="#f4f4f4" />
+<g transform="translate(1230 825) rotate(90)" stroke="#f4f4f4" fill="#121212"><path d="M0,-11 A11,11 0 0 0 0,11" fill="none"/><circle r="6.5"/></g>
+<rect x="136.0" y="397" width="148.0" height="24" fill="#121212" stroke="none" /><text x="210" y="414" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«HTTP · catálogo»</text>
+<rect x="612.84375" y="238" width="144.3125" height="24" fill="#121212" stroke="none" /><text x="685" y="255" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«HTTP · resolver»</text>
+<rect x="629.21875" y="397" width="181.5625" height="24" fill="#121212" stroke="none" /><text x="720" y="414" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«HTTP · iniciar sesión»</text>
+<rect x="1144.25" y="397" width="171.5" height="24" fill="#121212" stroke="none" /><text x="1230" y="414" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«HTTP + WS · juego»</text>
+<rect x="423.5859375" y="508" width="142.828125" height="24" fill="#121212" stroke="none" /><text x="495" y="525" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«HTTP · cuentas»</text>
+<rect x="879.28125" y="508" width="143.4375" height="24" fill="#121212" stroke="none" /><text x="951" y="525" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«HTTP · sesión *»</text>
+<rect x="579.0546875" y="648" width="171.890625" height="24" fill="#121212" stroke="none" /><text x="665" y="665" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«Lectura y escritura»</text>
+<rect x="114.390625" y="723" width="191.21875" height="24" fill="#121212" stroke="none" /><text x="210" y="740" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«HTTP · registro y lista»</text>
+<rect x="894.203125" y="723" width="141.59375" height="24" fill="#121212" stroke="none" /><text x="965" y="740" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«HTTP · registro»</text>
+<rect x="1159.203125" y="723" width="141.59375" height="24" fill="#121212" stroke="none" /><text x="1230" y="740" text-anchor="middle" font-size="15" fill="#f4f4f4" font-style="italic">«HTTP · registro»</text>
+<text x="40" y="1079" text-anchor="start" font-size="15" fill="#d5d5d5" >El menú enlaza a cada juego. La conexión de partida va directamente al servicio de juego, sin pasar por el menú ni por el registro.</text>
+<text x="40" y="1105" text-anchor="start" font-size="15" fill="#d5d5d5" >Propuesta local: puertos, protocolos y tecnologías. * La consulta de sesión depende del mecanismo de autenticación elegido.</text>
+</svg>

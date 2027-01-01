@@ -1,0 +1,33 @@
+{
+  "title": "Plataforma de juegos · Componentes y conectores",
+  "view": "01  /  LAN · Servicios",
+  "canvas": [1440, 1130],
+  "groups": [
+    {"name": "Servidor local", "detail": "Un computador", "box": [40, 342, 1360, 698]}
+  ],
+  "nodes": {
+    "browser": {"name": "Navegador", "type": "cliente web", "detail": "Catálogo y administración", "box": [200, 110, 320, 100]},
+    "player": {"name": "Cliente de juego", "type": "web o aplicación individual", "detail": "Computador / Android / iOS", "box": [920, 110, 320, 100]},
+    "menu": {"name": "Menu", "type": "servicio opcional", "detail": "C++ / Drogon · :8001", "box": [80, 470, 260, 100]},
+    "auth": {"name": "Identity", "type": "cuentas locales y sesiones", "detail": "C++ / Drogon · :8002", "box": [590, 470, 260, 100]},
+    "accounts": {"name": "Cuentas locales", "type": "base de datos", "detail": "Almacenamiento persistente", "cylinder": true, "box": [525, 710, 280, 132]},
+    "game": {"name": "Juego", "type": "servicio independiente", "detail": "Salas y partidas", "box": [1100, 470, 260, 100]},
+    "registry": {"name": "Service Registry", "type": "directorio de servicios", "detail": "C++ / Drogon · :8000     ·     Registro al iniciar, consulta del catálogo y resolución de direcciones", "box": [80, 900, 1280, 100]}
+  },
+  "connectors": [
+    {"required": "browser", "provided": "menu", "label": "HTTP · catálogo", "points": [[360,210],[360,276],[210,276],[210,470]], "assembly": [285,276], "at": [210,409]},
+    {"required": "player", "provided": "registry", "label": "HTTP · resolver", "points": [[970,210],[970,250],[401,250],[401,900]], "assembly": [401,399], "at": [685,250]},
+    {"required": "player", "provided": "auth", "label": "HTTP · iniciar sesión", "points": [[1080,210],[1080,302],[720,302],[720,470]], "assembly": [900,302], "at": [720,409]},
+    {"required": "player", "provided": "game", "label": "HTTP + WS · juego", "points": [[1190,210],[1190,276],[1230,276],[1230,470]], "assembly": [1190,246], "at": [1230,409]},
+    {"required": "menu", "provided": "auth", "label": "HTTP · cuentas", "points": [[340,520],[590,520]], "assembly": [366,520], "at": [495,520]},
+    {"required": "game", "provided": "auth", "label": "HTTP · sesión *", "points": [[1100,520],[850,520]], "assembly": [1060,520], "at": [951,520]},
+    {"required": "auth", "provided": "accounts", "label": "Lectura y escritura", "points": [[665,570],[665,710]], "assembly": [665,607], "at": [665,660]},
+    {"required": "menu", "provided": "registry", "label": "HTTP · registro y lista", "points": [[210,570],[210,900]], "assembly": [210,825], "at": [210,735]},
+    {"required": "auth", "provided": "registry", "label": "HTTP · registro", "points": [[785,570],[785,620],[965,620],[965,900]], "assembly": [965,825], "at": [965,735]},
+    {"required": "game", "provided": "registry", "label": "HTTP · registro", "points": [[1230,570],[1230,900]], "assembly": [1230,825], "at": [1230,735]}
+  ],
+  "notes": [
+    "El menú enlaza a cada juego. La conexión de partida va directamente al servicio de juego, sin pasar por el menú ni por el registro.",
+    "Propuesta local: puertos, protocolos y tecnologías. * La consulta de sesión depende del mecanismo de autenticación elegido."
+  ]
+}
