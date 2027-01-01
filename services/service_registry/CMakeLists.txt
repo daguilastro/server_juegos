@@ -1,0 +1,2 @@
+add_executable(service_registry registry.cpp)
+target_link_libraries(service_registry PRIVATE discovery)

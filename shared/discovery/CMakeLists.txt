@@ -1,0 +1,6 @@
+find_path(ASIO_INCLUDE_DIR asio.hpp REQUIRED)
+add_library(discovery STATIC discovery.cpp)
+target_include_directories(discovery PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_include_directories(discovery SYSTEM PUBLIC "${ASIO_INCLUDE_DIR}")
+target_compile_definitions(discovery PUBLIC ASIO_STANDALONE)
+target_link_libraries(discovery PUBLIC Drogon::Drogon)

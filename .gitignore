@@ -4,3 +4,9 @@ __pycache__/
 .env
 build/
 cmake-build-*/
+*.sqlite3*
+uploads/
+services/menu/web/dist/
+services/menu/web/node_modules/
+.deps/
+.run/

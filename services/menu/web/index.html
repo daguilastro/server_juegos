@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100e31">
+  <title>Pixel Club · Juegos en red</title>
+</head>
+<body>
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="network">
+      <svg viewBox="0 0 18 14" fill="currentColor"><path d="M4 1h10v2H4zM1 3h3v2H1zm13 0h3v2h-3zM6 5h6v2H6zM4 7h2v2H4zm8 0h2v2h-2zm-5 3h4v3H7z"/></svg>
+      <span>Red local</span>
+    </div>
+    <nav>
+      <button id="login">Iniciar sesión</button>
+      <button class="pink" id="signup">Registrarse</button>
+    </nav>
+    <div id="account" hidden><span></span><button id="logout">Salir</button></div>
+  </header>
+  <main>
+    <h1 aria-label="Pixel Club"><canvas id="logo" width="154" height="30"></canvas></h1>
+    <section>
+      <h2>
+        <svg viewBox="0 0 22 14" fill="currentColor"><path d="M4 0h5v1h4V0h5v1h2v3h1v4h1v5h-1v1h-4v-1h-1v-2H6v2H5v1H1v-1H0V8h1V4h1V1h2z"/><path fill="#231742" d="M5 3h2v2h2v2H7v2H5V7H3V5h2zm8 3h2v2h-2zm3-3h2v2h-2z"/></svg>
+        Juegos disponibles
+      </h2>
+      <div id="games" aria-live="polite"></div>
+      <button id="refresh">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 1h6v2H5zM3 3h2v2H3zm8 0h2v2h1V3h2v6h-6V7h3V5h-2zM1 5h2v6H1zm2 6h2v2H3zm2 2h6v2H5zm6-2h3v2h-3z"/></svg>
+        Actualizar
+      </button>
+    </section>
+  </main>
+  <dialog aria-labelledby="heading">
+    <button id="close" aria-label="Cerrar">×</button>
+    <h2 id="heading"></h2>
+    <form>
+      <label>Usuario<input name="username" required maxlength="64" autocomplete="username"></label>
+      <label>Contraseña<input type="password" name="password" required maxlength="1024"></label>
+      <div role="alert"></div>
+      <button id="submit" class="pink"></button>
+      <button id="switch" type="button"></button>
+    </form>
+  </dialog>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
