@@ -9,7 +9,7 @@ Las dos vistas representan el mismo despliegue sin Internet: los procesos se eje
 
 Cada rama contiene su propio modelo y sus exportaciones en `diagrams/`. El [README de esta rama](../README.md) incluye la vista correspondiente.
 
-**Por confirmar:** los números de puerto son ejemplos, y HTTP/WS y los frameworks indicados son la propuesta local. La consulta de sesión marcada con asterisco dependerá del contrato de identidad. No se ha fijado el mecanismo de descubrimiento inicial en LAN ni el motor de almacenamiento de las cuentas.
+La vista aún no representa el descubrimiento por broadcast UDP ni las peticiones directas desde el navegador del catálogo al registro y a Identity. Identity utiliza SQLite y ofrece `GET /session`. Los [contratos implementados](../README.md#contratos-implementados) detallan los puertos y mensajes actuales. El servicio de juego sigue en diseño.
 
 ## Regenerar las vistas
 

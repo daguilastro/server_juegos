@@ -19,10 +19,10 @@ La plataforma comparte identidad y descubrimiento de servicios entre juegos inde
 
 - `Menu` es opcional. Permite consultar el catálogo y acceder a las versiones web o descargas distribuidas por cada juego.
 - Los usuarios pueden acceder directamente a un juego sin pasar por `Menu`.
-- El panel de administración de `Menu` delega la creación de cuentas en `Identity`.
+- El formulario de `Menu` envía el registro y el inicio de sesión directamente a `Identity`. El catálogo muestra las entradas con `is_game: true`.
 
 ## Límites y decisiones pendientes
 
 Las reglas S01–S04 y SAL se conservan en [Salas del juego de palabras](https://github.com/daguilastro/server_juegos/blob/juego_de_palabras/REGLAS_NEGOCIO.md#salas). Los demás juegos definen sus propias reglas.
 
-Quedan por concretar los mecanismos de autenticación y recuperación de sesión, el descubrimiento inicial en LAN, la gestión de disponibilidad y el tratamiento de mensajes simultáneos o repetidos.
+Los [contratos implementados](README.md#contratos-implementados) describen la autenticación, las sesiones y el descubrimiento por UDP. Quedan por concretar la recuperación de sesión tras reinicios, la gestión de disponibilidad y el tratamiento de mensajes simultáneos o repetidos.

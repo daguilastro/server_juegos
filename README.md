@@ -1,42 +1,96 @@
-# Servidor de juegos
+# Plataforma de juegos en LAN
 
-Esta rama reúne los servicios comunes de la plataforma: registro, identidad y menú. Cada juego se desarrolla como un servicio independiente con su propio cliente y sus propias reglas.
+Esta rama contiene tres procesos independientes en C++23. Comparten el descubrimiento de servicios y permiten usar una misma cuenta en los juegos de un despliegue. Cada juego sirve su cliente y gestiona sus propias salas, reglas e historial.
 
-**Estado:** documentación y diseño. Los servicios son procesos independientes. Aún están abiertos los contratos y la selección final de tecnologías.
+| Servicio y documentación | Puertos predeterminados | Responsabilidad |
+| --- | --- | --- |
+| [Service Registry](services/service_registry/README.md) | 8000 UDP y TCP | Responde al descubrimiento y mantiene el directorio en memoria. |
+| [Identity](services/identity/README.md) | 8002 TCP | Registra cuentas en SQLite, autentica y valida sesiones. |
+| [Menu](services/menu/README.md) | 8001 TCP | Sirve Pixel Club, el catálogo web con acceso a cuentas. |
 
-## Qué leer
+## Iniciar y cerrar en Linux
 
-- [Componentes y conectores locales](#despliegue-local) · [Regenerar los diagramas](diagrams/README.md).
-- [Reglas de la plataforma](REGLAS_NEGOCIO.md): cuentas, autenticación, registro, acceso directo y catálogo.
-- [Juego de palabras](https://github.com/daguilastro/server_juegos/tree/juego_de_palabras): cliente, servicio de juego y [reglas de salas y partidas](https://github.com/daguilastro/server_juegos/blob/juego_de_palabras/REGLAS_NEGOCIO.md#salas).
+Con las [dependencias instaladas](#compilación), desde la raíz de `server_local`:
 
-## Despliegue local
+```bash
+./iniciar.sh
+```
 
-[PNG](diagrams/plataforma-cc-local.png) · [SVG](diagrams/plataforma-cc-local.svg) · [Modelo editable](diagrams/plataforma-cc-local.modelo.json)
+Abre [Pixel Club](http://localhost:8001/). Desde otro dispositivo de la misma red, sustituir `localhost` por la IPv4 del servidor. Para omitir el navegador, usar `SIN_NAVEGADOR=1 ./iniciar.sh`. Si los tres servicios están disponibles, el script termina sin abrir otra pestaña ni duplicar procesos.
 
-![Registro de servicios locales y conexión directa del cliente a un juego](diagrams/plataforma-cc-local.svg)
+```bash
+./cerrar.sh
+```
 
-«Juego» representa cualquier servicio de juego conectado a la plataforma. Cada juego elige sus tecnologías y su puerto, y gestiona sus propias salas y partidas.
+Detiene Menu, Identity y Service Registry en ese orden. Mantiene el archivo `accounts.sqlite3` en la raíz y deja el navegador abierto. Reiniciar Identity invalida las sesiones.
 
-`Identity` es el único servicio que lee y escribe en la base de datos de cuentas locales. Las cuentas se conservan al reiniciar el servidor y son independientes de las del entorno online.
+**Usar solo en una LAN de confianza.** Los procesos escuchan en todas las interfaces IPv4. HTTP transmite credenciales y tokens en claro y el registro carece de autenticación. Las consultas al directorio y las rutas de Identity admiten CORS desde cualquier origen.
 
-El navegador del catálogo y el cliente del juego pueden ser dos vistas del mismo navegador. `Menu` enlaza a la web o a la descarga servida por cada juego. Quien ya tenga la URL puede entrar directamente. Una aplicación instalada puede pedir el endpoint al Registry. Los procesos pueden registrarse por `localhost`; los otros dispositivos necesitan una dirección accesible por la LAN.
+## Contratos implementados
 
-## Responsabilidades
+```mermaid
+sequenceDiagram
+    participant R as Service Registry
+    participant I as Identity
+    participant M as Menu
+    participant C as Navegador
+    I->>R: Descubrimiento UDP y POST /services
+    M->>R: Descubrimiento UDP y POST /services
+    C->>M: GET / y GET /config.json
+    M-->>C: Web y dirección del registro
+    C->>R: GET /services
+    R-->>C: Catálogo de servicios con is_game
+    C->>R: GET /services/identity en el primer acceso
+    R-->>C: IP y puerto
+    C->>I: POST /login
+    I-->>C: Token de sesión
+    C->>I: GET /session con el token
+```
 
-| Proceso | Responsabilidad |
+El [descubrimiento compartido](shared/discovery/README.md) se realiza una sola vez al arrancar cada servicio. Si el registro se reinicia, pierde las entradas. Volver a ejecutar `./iniciar.sh` para que los procesos gestionados que falten en el directorio se registren de nuevo. No hay anuncios periódicos ni comprobaciones automáticas de disponibilidad.
+
+El cliente abre cada juego directamente. Con solo los tres procesos de esta rama el catálogo está vacío. Para integrar un juego, publicar su dirección con `is_game: true` según el [contrato del directorio](services/service_registry/README.md). El [juego de palabras](https://github.com/daguilastro/server_juegos/tree/juego_de_palabras) se desarrolla en otra rama.
+
+## Compilación
+
+- **Servicios:** compilador C++23, CMake ≥ 3.22, pkg-config, Drogon con Trantor, Asio independiente, SQLite ≥ 3.24 y libsodium con Argon2id. Instalar las cabeceras y bibliotecas de desarrollo. CMake busca también los paquetes en `.deps/` o en el prefijo indicado por `CMAKE_PREFIX_PATH`.
+- **Web:** Node.js 22.12+ y npm. La primera instalación necesita acceso al registro npm o una caché completa. Los recursos de la web compilada se sirven localmente.
+- **Ejecución y pruebas:** Linux, Bash, curl, flock y Python ≥ 3.9 para CTest. `xdg-open` es opcional.
+
+`iniciar.sh` compila si faltan ejecutables o la web. Para reconstruir después de editar o cambiar de rama, detener antes los procesos y ejecutar:
+
+```bash
+./cerrar.sh
+cmake -S . -B build
+cmake --build build -j4
+npm --prefix services/menu/web ci
+npm --prefix services/menu/web run build
+ctest --test-dir build --output-on-failure
+```
+
+Para compilar un único ejecutable, usar por ejemplo `cmake --build build --target identity`. Para depurar, ejecutar en terminales separadas desde la raíz, empezando por el registro:
+
+```bash
+./build/bin/service_registry 8000
+./build/bin/identity 8002 accounts.sqlite3
+./build/bin/menu 8001 services/menu/web/dist
+```
+
+Los procesos iniciados a mano se detienen desde sus terminales. El script de cierre solo gestiona los que arrancó `iniciar.sh`.
+
+### Pruebas y diagnóstico
+
+[tests/integration.py](tests/integration.py) inicia los tres procesos con una base y una página temporales. Comprueba el broadcast real, la publicación y consulta de servicios, la clasificación, CORS, los errores HTTP, los hashes, las sesiones y la persistencia tras reiniciar Identity. Requiere UDP 8000 y TCP 18000–18002 libres, sin otro registro que responda en la LAN. La interfaz real tiene una [prueba manual](services/menu/README.md#comprobación-manual).
+
+| Síntoma | Qué comprobar |
 | --- | --- |
-| Service Registry | Recibe el registro de los servicios al iniciar, lista los registrados y resuelve sus direcciones. |
-| Identity | Administra cuentas y autenticación comunes a los juegos de un mismo despliegue. |
-| Menu | Catálogo y administración opcionales. Enlaza a los clientes web y descargas de cada juego. |
-| Cada servicio de juego (externo a esta rama) | Distribuye sus clientes y gestiona sus propias reglas, conexiones y datos. |
+| Falla el arranque | Consultar `.run/<servicio>.log` y los puertos ocupados. El registro debe estar listo primero. |
+| La web abre pero el catálogo da error | Revisar `curl http://localhost:8001/config.json` y `curl http://localhost:8000/services`. |
+| Otro dispositivo no conecta | Comprobar la red, el cortafuegos y la IP publicada. Identity y Menu aceptan una IPv4 como último argumento. |
 
-El cliente se conecta directamente al servicio de juego. La partida puede continuar sin el menú. El registro no retransmite mensajes de juego. En la LAN todos los servicios pueden compartir el mismo computador sin requerir Internet.
+## Organización
 
-## Contratos y diagramas pendientes
-
-La arquitectura orientada a servicios permite incorporar juegos escritos en otros lenguajes. Se evaluará arquitectura hexagonal dentro de cada servicio.
-
-La primera discusión debería delimitar dos contratos: **cliente–plataforma** y **plataforma–juego**. Para cada operación hay que acordar autoridad, datos, resultado, errores, visibilidad, reintentos, orden de eventos y evolución de versiones.
-
-Un caso para comprobar esos límites: un servicio nuevo se registra y un cliente lo localiza y se autentica sin abrir el menú. Los contratos deben permitir este recorrido sin introducir dependencias sobre la lógica interna del juego.
+- [CMakeLists.txt](CMakeLists.txt) configura C++23, añade la biblioteca y los servicios, genera `build/bin/` y registra la prueba. Cada servicio mantiene su código, reglas de compilación y documentación en `services/`.
+- [iniciar.sh](iniciar.sh) comprueba las rutas HTTP antes de iniciar el siguiente proceso. [cerrar.sh](cerrar.sh) solicita una parada ordenada con `SIGTERM`. [scripts/servicios.bash](scripts/servicios.bash) centraliza el bloqueo `flock`, las consultas y la verificación de PID y ejecutable en `/proc`.
+- `.run/`, `.deps/`, `build/`, `uploads/`, `node_modules/`, `dist/` y los archivos SQLite son locales. `uploads/` lo crea Drogon para datos temporales.
+- [Reglas de negocio](REGLAS_NEGOCIO.md) · [Diagrama de componentes y conectores](diagrams/plataforma-cc-local.svg) · [Modelo y regeneración](diagrams/README.md).
